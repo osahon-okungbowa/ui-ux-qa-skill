@@ -19,6 +19,7 @@ Before testing, confirm that the assigned agents can access the test environment
 | Can the agent record browser interactions as an MP4? | A Windows window-only recording passed a controlled test. Check window identity and capture readiness for each new run. |
 | Can the MP4 include system-output sound? | Windows speaker loopback worked in the controlled test with the target tab active and unmuted. Whether audio is needed depends on the requested checks. |
 | Can the agent interact at approximately human speed? | Agents can pace mouse movement, clicks, scrolling, caret placement and movement, typing, and pauses. Tool latency can vary. |
+| Can the generated MP4 show timed, readable text below the browser image describing each criterion and its result? | The synthetic recording was edited and verified with timed captions in a dedicated band below the browser picture. Confirm that the run's tooling can render and verify this evidence. |
 
 Use helper agents by default when they are available and useful. Tell the user which checks they handle. Confirm each assigned agent can perform its checks. Coordinate shared browser and recorder access so concurrent work cannot change the target window, audio, or test state during capture.
 
@@ -26,16 +27,25 @@ Use helper agents by default when they are available and useful. Tell the user w
 
 1. Open the intended application in the browser and establish the required starting state for each feature.
 2. Start requested evidence capture before the first criterion action. Use deliberate mouse movements, clicks, scrolling, caret placement, and realistic typing speed. Allow time for visible loading, feedback, or other UI state changes before evaluating an outcome.
-3. Compare each observed outcome with its expected result. Record a criterion status and, where helpful, a short observation or reason for a blocker.
-4. Check that the evidence covers the full sequence and shows the relevant steps and outcomes. Keep workbook links tied to the correct feature and to evidence that exists.
+3. Compare each observed outcome with its expected result. Record a criterion status and, where helpful, a short observation or reason for a blocker. When recording video, note the relevant points in the clip for the criterion introduction and result.
+4. Add timed captions to each feature MP4. Check that the evidence covers the full sequence and shows the relevant steps and outcomes. Keep workbook links tied to the correct feature and to evidence that exists.
+
+## Timed captions for MP4 evidence
+
+| When | Caption content |
+| --- | --- |
+| At the start of a check | Identify the acceptance criterion or describe the expected behavior in plain language. |
+| Once the outcome or blocker is established | State the result in words, using **Passed**, **Failed**, or **Incomplete** to match the workbook. Include a brief observation or reason where helpful. |
+
+Align both captions with the actual recording. Place the text below the browser image by default. A dedicated band below the image keeps the entire browser picture visible. If text would cover a control, message, or other critical evidence, move it to a clear area or briefly hide it and display it at a nearby safe point. Use legible type, sufficient foreground and background contrast, and enough time to read. Use a contrasting background where needed and convey the result in words so color is optional. Review the rendered captions and confirm that the associated action or outcome remains visible and the final MP4 plays correctly. If the recording contains audio, verify that captioning preserves it.
 
 ## Evidence and output folder
 
 | Prompt selection | Required evidence |
 | --- | --- |
-| Default | One MP4 per feature covering the entire acceptance-criteria test, and JPG screenshots of steps and outcomes in that feature's subfolder |
+| Default | One captioned MP4 per feature covering the entire acceptance-criteria test, and JPG screenshots of steps and outcomes in that feature's subfolder |
 | User explicitly opts out of MP4 | JPG screenshots in the feature's subfolder |
-| User explicitly opts out of JPG | MP4 covering the entire feature test |
+| User explicitly opts out of JPG | Captioned MP4 covering the entire feature test |
 | User opts out of both | Flag the conflict and hold execution until the prompt specifies at least one format |
 
 Create one timestamped output folder for the run. This example uses illustrative names and a sample timestamp. The agreed requirements specify the evidence formats and relative paths. Exact workbook format, filenames, and timestamp convention are open.
@@ -64,7 +74,7 @@ The results sheet has one row per feature or functionality.
 | Feature or functionality | Description of what was tested |
 | Acceptance criteria | Each expected behavior on its own line with its status marker |
 | Overall status | Passed, Failed, or Incomplete, calculated from criterion results |
-| Video recording | Relative link to the feature MP4 when video is enabled and available |
+| Video recording | Relative link to the final captioned feature MP4 when video is enabled and available |
 | Screenshots | Relative link to the feature's screenshot subfolder when screenshots are enabled and available |
 | Notes | Relevant observations, failures, blockers, or reasons evidence is unavailable |
 
@@ -89,6 +99,6 @@ Apply the first matching rule to a feature with at least one criterion.
 
 ## Completion and remaining decisions
 
-A completed QA run accounts for every selected feature and criterion, records why any check was blocked, delivers the requested evidence or reports any capture problems, and includes the results sheet and Key & Notes tab. Verify evidence opens, visually represents the intended feature, and retains its relative path after moving the output tree. A product observation and an evidence-capture problem are distinct findings and should both be visible in the report when they occur together.
+A completed QA run accounts for every selected feature and criterion, records why any check was blocked, delivers the requested evidence or reports any evidence problems, and includes the results sheet and Key & Notes tab. Verify that the evidence opens, shows the intended feature, and remains accessible at the same relative path after moving the output tree. Compare the final video captions with the workbook criterion results. Report both the product observation and any evidence problem when they occur together.
 
-Before packaging the workflow as a skill, validate a complete run against a representative application. Confirm the workbook format and app compatibility, timestamp convention, browser and recording support beyond the controlled Windows test, and how to report evidence loss when criteria have already been observed. Test the evidence opt-outs, status precedence, and moved-folder links as part of that run.
+Before packaging the workflow as a skill, validate a complete run against a representative application. Confirm the workbook format and app compatibility, timestamp convention, browser and recording support beyond the controlled Windows test, and how to report evidence loss when criteria have already been observed. Test the evidence opt-outs, status precedence, moved-folder links, and captions for Passed, Failed, and Incomplete results as part of that run.
