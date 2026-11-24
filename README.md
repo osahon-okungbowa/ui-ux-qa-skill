@@ -1,6 +1,6 @@
 # UI/UX QA skill project
 
-This repository documents a proposed skill for visually testing selected features of a web application. The workflow compares what a user sees and can do in the browser with the supplied acceptance criteria, then reports the results in a spreadsheet with visual evidence.
+This repository documents a proposed skill for visually testing selected features of a web application. The workflow uses an application URL supplied directly or found in the test materials, compares browser behavior with the acceptance criteria, and reports the results in a spreadsheet with visual evidence. If no suitable URL can be identified for a feature, the spreadsheet records the test as Incomplete and explains the blocker.
 
 ## Project status
 
@@ -8,7 +8,7 @@ The browser QA workflow specifies timed captions for feature recordings. The cap
 
 | Start here | Contents |
 | --- | --- |
-| [Workflow specification](docs/workflow.md) | Inputs, agent preflight, browser interaction, timed captions, evidence, workbook structure, and status rules |
+| [Workflow specification](docs/workflow.md) | Inputs, application URL and feature navigation, agent preflight, timed captions, evidence, and workbook status rules |
 | [Recording prototype](docs/recording-prototype.md) | Verified capture and captioning, implementation details, failure history, and remaining validation gaps |
 
 For future skill authors, the workflow specification records agreed behavior. The recording prototype document records what was observed in one test environment and identifies implementation decisions that remain open.

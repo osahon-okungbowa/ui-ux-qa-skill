@@ -2,11 +2,17 @@
 
 ## Purpose and inputs
 
-Visually confirm that selected features of a web application behave as described through their normal browser entry points. The user supplies or identifies the target application, features, and expected behaviors. Feature descriptions and acceptance criteria can come from the prompt, accessible links in any extractable format, or a mix of both.
+Visually confirm that selected features of a web application behave as described through their normal browser entry points. Each browser test needs an application URL, a feature description, and expected behaviors. Feature descriptions and acceptance criteria can come from the prompt, accessible links in any extractable format, or a mix of both.
 
 - For each feature, collect its description and each expected behavior. Translate each acceptance criterion into browser steps and an observable expected result that preserves the original requirement.
 - Identify inaccessible source material, unclear expectations, and missing prerequisites. Resolve gaps where possible and identify any criteria whose execution or outcome remains blocked. When criteria are missing entirely, flag the feature for clarification and withhold a Passed status.
 - Use the requested test environment and provide enough setup and test data to exercise the feature. Classify expected permission behavior against the criterion. If the criterion requires export to succeed but the available account cannot reach the export check, record the access blocker. If the criterion requires export to be denied, assess the observed denial against that expectation.
+
+## Application URL and feature navigation
+
+1. Use the application URL supplied in the prompt or extract it from the feature description, acceptance criteria, or their accessible linked sources.
+2. Prefer a link that opens the feature directly. If the URL opens a homepage, dashboard, or other application entry point, use the feature description and the application's navigation to find the relevant page or area. Confirm that it contains the intended feature before testing.
+3. If no suitable URL can be determined for a feature after reviewing the available material, mark its blocked criteria **🛑 Incomplete** and report the feature as **Incomplete** in the workbook. Explain the missing URL in **Notes** and leave unavailable evidence links blank. Continue with other features whose URLs can be determined.
 
 ## Abilities or skills confirmation questions
 
@@ -25,7 +31,7 @@ Use helper agents by default when they are available and useful. Tell the user w
 
 ## Run the checks
 
-1. Open the intended application in the browser and establish the required starting state for each feature.
+1. Open the resolved application URL, navigate to the feature if needed, and establish its required starting state.
 2. Start requested evidence capture before the first criterion action. Use deliberate mouse movements, clicks, scrolling, caret placement, and realistic typing speed. Allow time for visible loading, feedback, or other UI state changes before evaluating an outcome.
 3. Compare each observed outcome with its expected result. Record a criterion status and, where helpful, a short observation or reason for a blocker. When recording video, note the relevant points in the clip for the criterion introduction and result.
 4. Add timed captions to each feature MP4. Check that the evidence covers the full sequence and shows the relevant steps and outcomes. Keep workbook links tied to the correct feature and to evidence that exists.
@@ -76,7 +82,7 @@ The results sheet has one row per feature or functionality.
 | Overall status | Passed, Failed, or Incomplete, calculated from criterion results |
 | Video recording | Relative link to the final captioned feature MP4 when video is enabled and available |
 | Screenshots | Relative link to the feature's screenshot subfolder when screenshots are enabled and available |
-| Notes | Relevant observations, failures, blockers, or reasons evidence is unavailable |
+| Notes | Relevant observations, failures, blockers such as a missing application URL, or reasons evidence is unavailable |
 
 The mandatory **Key & Notes** tab includes this legend, the aggregation order, and the save-and-export examples below.
 
@@ -101,4 +107,4 @@ Apply the first matching rule to a feature with at least one criterion.
 
 A completed QA run accounts for every selected feature and criterion, records why any check was blocked, delivers the requested evidence or reports any evidence problems, and includes the results sheet and Key & Notes tab. Verify that the evidence opens, shows the intended feature, and remains accessible at the same relative path after moving the output tree. Compare the final video captions with the workbook criterion results. Report both the product observation and any evidence problem when they occur together.
 
-Before packaging the workflow as a skill, validate a complete run against a representative application. Confirm the workbook format and app compatibility, timestamp convention, browser and recording support beyond the controlled Windows test, and how to report evidence loss when criteria have already been observed. Test the evidence opt-outs, status precedence, moved-folder links, and captions for Passed, Failed, and Incomplete results as part of that run.
+Before packaging the workflow as a skill, validate a complete run against a representative application. Cover direct feature links, navigation from a general application URL, and reporting when no suitable URL can be found. Confirm the workbook format and app compatibility, timestamp convention, browser and recording support beyond the controlled Windows test, and how to report evidence loss when criteria have already been observed. Test the evidence opt-outs, status precedence, moved-folder links, and captions for Passed, Failed, and Incomplete results as part of that run.
