@@ -4,11 +4,12 @@ This repository documents a proposed skill for visually testing selected feature
 
 ## Project status
 
-The browser QA workflow specifies timed captions for feature recordings. The captions identify each acceptance criterion and display its result while keeping the browser evidence visible. Chrome control, browser screenshots, window-only MP4 recording with Windows system-output sound, and caption rendering were demonstrated on a synthetic test page. The complete workflow, including caption generation for mixed results, report generation, and portable evidence links, still needs an end-to-end test before it can become an installable skill.
+The workflow has been piloted on a development application. The latest rerun covered 21 criteria across two features and produced a workbook with feature descriptions, JPG evidence, and two captioned MP4s assembled from sampled browser captures. The evidence links resolved from a relocated copy. Continuous window capture with system-output sound was demonstrated separately on a synthetic fixture. Skill packaging and validation of the remaining capture and reporting cases are pending.
 
 | Start here | Contents |
 | --- | --- |
-| [Workflow specification](docs/workflow.md) | Inputs, application URL and feature navigation, agent preflight, timed captions, evidence, and workbook status rules |
+| [Workflow specification](docs/workflow.md) | Source refresh, feature scope and navigation, helper agents, evidence, and workbook rules |
 | [Recording prototype](docs/recording-prototype.md) | Verified capture and captioning, implementation details, failure history, and remaining validation gaps |
+| [Pilot validation](docs/pilot-validation.md) | Live rerun, report verification, transferable lessons, and remaining skill validation |
 
-For future skill authors, the workflow specification records agreed behavior. The recording prototype document records what was observed in one test environment and identifies implementation decisions that remain open.
+The workflow specification records agreed behavior. The prototype and pilot documents record what was exercised and what still needs validation.

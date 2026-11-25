@@ -2,16 +2,18 @@
 
 ## Purpose and inputs
 
-Visually confirm that selected features of a web application behave as described through their normal browser entry points. Each browser test needs an application URL, a feature description, and expected behaviors. Feature descriptions and acceptance criteria can come from the prompt, accessible links in any extractable format, or a mix of both.
+Visually confirm that selected features of a web application behave as described through their normal browser entry points. Identify the application URL, the feature scope, and the expected behaviors. Use material from the prompt, accessible links in any extractable format, or a mix of both.
 
-- For each feature, collect its description and each expected behavior. Translate each acceptance criterion into browser steps and an observable expected result that preserves the original requirement.
-- Identify inaccessible source material, unclear expectations, and missing prerequisites. Resolve gaps where possible and identify any criteria whose execution or outcome remains blocked. When criteria are missing entirely, flag the feature for clarification and withhold a Passed status.
+- Before each run or rerun, reload the current project workflow and refresh the linked requirement sources, including relevant issue comments. Use the current application state to verify outcomes. Treat source checklist markings as context and assign statuses from the browser checks performed in this run.
+- For each feature, collect its description and expected behaviors. Translate each acceptance criterion into browser steps and an observable expected result that preserves the original requirement.
+- If a description is missing or unclear, use the feature title, acceptance criteria, and linked material to recover enough scope to test. Write a short **Description** for the workbook and record any assumption that affected execution or interpretation in **Notes**.
+- If the available material supports only part of the test, run the clear checks and ask a focused question about the missing information. Mark any criteria still blocked by ambiguity **🛑 Incomplete**, explain the blocker in **Notes**, and apply the usual overall status rules. Continue with other ready features. If the feature has no usable criteria, request clarification and report it as **Incomplete** until there is enough scope to test.
 - Use the requested test environment and provide enough setup and test data to exercise the feature. Classify expected permission behavior against the criterion. If the criterion requires export to succeed but the available account cannot reach the export check, record the access blocker. If the criterion requires export to be denied, assess the observed denial against that expectation.
 
 ## Application URL and feature navigation
 
 1. Use the application URL supplied in the prompt or extract it from the feature description, acceptance criteria, or their accessible linked sources.
-2. Prefer a link that opens the feature directly. If the URL opens a homepage, dashboard, or other application entry point, use the feature description and the application's navigation to find the relevant page or area. Confirm that it contains the intended feature before testing.
+2. Prefer a link that opens the feature directly. If the URL opens a homepage, dashboard, or other general entry point, use the feature description and the application's navigation to find the relevant area. If a cited direct link is stale, use the application's own navigation to find and confirm the feature and document the discrepancy. Assess the cited route separately when the route itself is an acceptance criterion.
 3. If no suitable URL can be determined for a feature after reviewing the available material, mark its blocked criteria **🛑 Incomplete** and report the feature as **Incomplete** in the workbook. Explain the missing URL in **Notes** and leave unavailable evidence links blank. Continue with other features whose URLs can be determined.
 
 ## Abilities or skills confirmation questions
@@ -21,19 +23,23 @@ Before testing, confirm that the assigned agents can access the test environment
 | Question | Evidence from the project |
 | --- | --- |
 | Can the agent use the native browser on this computer? | Connected Chrome control was demonstrated for navigation, state inspection, and interaction. The separate native window route hit a URL-detection blocker. |
-| Can the agent capture screenshots during browser use? | Chrome screenshots were demonstrated. Verify that the chosen capture and save path produces a readable JPG in a QA run. |
+| Can the agent capture screenshots during browser use? | Chrome screenshots and readable JPG evidence were verified. Confirm the chosen capture path in the current run. |
 | Can the agent record browser interactions as an MP4? | A Windows window-only recording passed a controlled test. Check window identity and capture readiness for each new run. |
 | Can the MP4 include system-output sound? | Windows speaker loopback worked in the controlled test with the target tab active and unmuted. Whether audio is needed depends on the requested checks. |
 | Can the agent interact at approximately human speed? | Agents can pace mouse movement, clicks, scrolling, caret placement and movement, typing, and pauses. Tool latency can vary. |
-| Can the generated MP4 show timed, readable text below the browser image describing each criterion and its result? | The synthetic recording was edited and verified with timed captions in a dedicated band below the browser picture. Confirm that the run's tooling can render and verify this evidence. |
+| Can the generated MP4 show timed, readable text below the browser image describing each criterion and its result? | Timed captions were demonstrated on the synthetic recording and on sampled videos in the pilot, including all three criterion statuses. Confirm the run's tooling can render and verify this evidence. |
 
-Use helper agents by default when they are available and useful. Tell the user which checks they handle. Confirm each assigned agent can perform its checks. Coordinate shared browser and recorder access so concurrent work cannot change the target window, audio, or test state during capture.
+## Helper agents
+
+Use helper agents by default when they are available and useful. They can independently test features with clear criteria or review linked sources for missing context. Before assigning work, confirm each helper has the necessary access, browser capabilities, and evidence tools. Tell the user which checks each helper is handling. Coordinate shared browser and recorder access so concurrent work cannot change the target window, audio, or test state during capture. Review each helper's results and evidence before compiling the final report.
+
+Include a dedicated **Helper agents** section in workflow explanations and test reports. State the policy, record which checks were delegated when applicable, and explain why the checks were run directly when no helpers were used.
 
 ## Run the checks
 
 1. Open the resolved application URL, navigate to the feature if needed, and establish its required starting state.
 2. Start requested evidence capture before the first criterion action. Use deliberate mouse movements, clicks, scrolling, caret placement, and realistic typing speed. Allow time for visible loading, feedback, or other UI state changes before evaluating an outcome.
-3. Compare each observed outcome with its expected result. Record a criterion status and, where helpful, a short observation or reason for a blocker. When recording video, note the relevant points in the clip for the criterion introduction and result.
+3. Compare each observed outcome with its expected result. Record a criterion status and, where helpful, a short observation or reason for a blocker. For a conformance criterion, record the checks actually performed and mark the broader criterion **Incomplete** when the evidence only covers a subset. When recording video, note the relevant points in the clip for the criterion introduction and result.
 4. Add timed captions to each feature MP4. Check that the evidence covers the full sequence and shows the relevant steps and outcomes. Keep workbook links tied to the correct feature and to evidence that exists.
 
 ## Timed captions for MP4 evidence
@@ -53,6 +59,8 @@ Align both captions with the actual recording. Place the text below the browser 
 | User explicitly opts out of MP4 | JPG screenshots in the feature's subfolder |
 | User explicitly opts out of JPG | Captioned MP4 covering the entire feature test |
 | User opts out of both | Flag the conflict and hold execution until the prompt specifies at least one format |
+
+When the delivered MP4 is assembled from sampled browser captures, identify it as sampled and disclose whether it contains audio. Mark a criterion **Incomplete** if the available evidence and observations cannot establish required motion, timing, or sound. Document any gap in the requested continuous recording or audio evidence in **Notes**.
 
 Create one timestamped output folder for the run. This example uses illustrative names and a sample timestamp. The agreed requirements specify the evidence formats and relative paths. Exact workbook format, filenames, and timestamp convention are open.
 
@@ -77,7 +85,8 @@ The results sheet has one row per feature or functionality.
 
 | Column | Contents |
 | --- | --- |
-| Feature or functionality | Description of what was tested |
+| Feature or functionality | Short, recognizable title identifying what was tested |
+| Description | Separate, brief, clear summary of what the feature does and the scope tested. Use a user story, job story, or plain prose according to what reads most clearly. |
 | Acceptance criteria | Each expected behavior on its own line with its status marker |
 | Overall status | Passed, Failed, or Incomplete, calculated from criterion results |
 | Video recording | Relative link to the final captioned feature MP4 when video is enabled and available |
@@ -105,6 +114,6 @@ Apply the first matching rule to a feature with at least one criterion.
 
 ## Completion and remaining decisions
 
-A completed QA run accounts for every selected feature and criterion, records why any check was blocked, delivers the requested evidence or reports any evidence problems, and includes the results sheet and Key & Notes tab. Verify that the evidence opens, shows the intended feature, and remains accessible at the same relative path after moving the output tree. Compare the final video captions with the workbook criterion results. Report both the product observation and any evidence problem when they occur together.
+A completed QA run accounts for every selected feature and criterion, records why any check was blocked, delivers the requested evidence or reports any evidence problems, and includes the Results sheet and Key & Notes tab. Before delivery, open the final workbook and verify that each feature row has a recognizable title and a separately populated **Description** that summarizes the tested scope. Check that the criterion statuses, overall status, and notes match the current run. Compare the final video captions with the workbook results. Verify that the evidence opens, shows the intended feature, and resolves at the same relative path after moving the output tree. Report both the product observation and any evidence problem when they occur together.
 
-Before packaging the workflow as a skill, validate a complete run against a representative application. Cover direct feature links, navigation from a general application URL, and reporting when no suitable URL can be found. Confirm the workbook format and app compatibility, timestamp convention, browser and recording support beyond the controlled Windows test, and how to report evidence loss when criteria have already been observed. Test the evidence opt-outs, status precedence, moved-folder links, and captions for Passed, Failed, and Incomplete results as part of that run.
+The [pilot validation](pilot-validation.md) records the cases exercised so far and the scenarios still to validate before packaging the workflow as a skill.

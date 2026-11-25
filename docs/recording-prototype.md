@@ -4,6 +4,8 @@
 
 The test used a synthetic page with button-driven visual state changes, a scrollable panel, and generated 440 Hz and 880 Hz tones. The verified combination was a connected Chrome extension for page interaction and a separate local Windows recorder for video and system sound. The extension exposed the page URL, title, accessibility state, and screenshots, and supported clicking and scrolling. A follow-up edit demonstrated timed captions on the verified recording.
 
+The subsequent [live pilot](pilot-validation.md) used silent MP4s assembled from sampled browser captures. Continuous window capture with system sound was exercised on the synthetic fixture described here.
+
 ## What happened
 
 | Attempt | Observation | Consequence |
@@ -45,7 +47,7 @@ The local fixture included a page, a window-capture module, a combined recorder,
 ## Validation still needed
 
 - Keep capture attached to the intended window during routine navigation that changes its title or dimensions. Confirm handling of popups, separate windows, and browser tab switches.
-- Support several features in one run, with unique evidence paths, bounded resource use, reliable stopping and cleanup, and explicit behavior for recording failures or longer tests. The local prototype used fixed artifact names, buffered audio in memory, and applied a fixed duration cap.
-- Verify the appropriate evidence checks for video-only, JPG-only, intentionally silent interactions, and criteria that require audible feedback. Confirm that JPG evidence files are encoded as JPG by the selected screenshot route.
-- Generate and verify captions from criterion outcomes during an end-to-end QA run. Test Failed and Incomplete captions, long or overlapping messages, and readability at representative playback sizes.
+- Run continuous recording across several features with unique evidence paths, bounded resource use, reliable stopping and cleanup, and explicit behavior for recording failures or longer tests. The local prototype used fixed artifact names, buffered audio in memory, and applied a fixed duration cap.
+- Verify video-only and JPG-only runs, and integrate continuous capture into a live trial with a criterion that requires audible feedback. The live pilot verified JPEG encoding and silent sampled MP4s.
+- Verify mixed-status captions on continuous recordings and check long or overlapping messages and readability at representative playback sizes. The sampled pilot videos already exercised Passed, Failed, and Incomplete captions.
 - Validate the matched endpoint when the test environment uses other audio configurations, and verify the recording approach on each supported platform. Keep captured test artifacts and diagnostics in the authorized environment.
