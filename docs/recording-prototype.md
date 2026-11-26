@@ -4,7 +4,7 @@
 
 The test used a synthetic page with button-driven visual state changes, a scrollable panel, and generated 440 Hz and 880 Hz tones. The verified combination was a connected Chrome extension for page interaction and a separate local Windows recorder for video and system sound. The extension exposed the page URL, title, accessibility state, and screenshots, and supported clicking and scrolling. A follow-up edit demonstrated timed captions on the verified recording.
 
-The subsequent [live pilot](pilot-validation.md) used silent MP4s assembled from sampled browser captures. Continuous window capture with system sound was exercised on the synthetic fixture described here.
+The subsequent [pilot and packaged skill trials](pilot-validation.md) exercised silent MP4s assembled from live browser frames and continuous Chrome tab capture with audio through navigation. This document covers the earlier continuous Windows window-capture fixture with system-output sound.
 
 ## What happened
 

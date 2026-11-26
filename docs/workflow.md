@@ -1,5 +1,7 @@
 # UI/UX QA workflow specification
 
+This document records the workflow used for the live pilot. For current runs, use the [portable skill](../ui-ux-qa/SKILL.md), which incorporates the decisions made after that pilot.
+
 ## Purpose and inputs
 
 Visually confirm that selected features of a web application behave as described through their normal browser entry points. Identify the application URL, the feature scope, and the expected behaviors. Use material from the prompt, accessible links in any extractable format, or a mix of both.
@@ -116,4 +118,4 @@ Apply the first matching rule to a feature with at least one criterion.
 
 A completed QA run accounts for every selected feature and criterion, records why any check was blocked, delivers the requested evidence or reports any evidence problems, and includes the Results sheet and Key & Notes tab. Before delivery, open the final workbook and verify that each feature row has a recognizable title and a separately populated **Description** that summarizes the tested scope. Check that the criterion statuses, overall status, and notes match the current run. Compare the final video captions with the workbook results. Verify that the evidence opens, shows the intended feature, and resolves at the same relative path after moving the output tree. Report both the product observation and any evidence problem when they occur together.
 
-The [pilot validation](pilot-validation.md) records the cases exercised so far and the scenarios still to validate before packaging the workflow as a skill.
+The [pilot validation](pilot-validation.md) records what was exercised before the workflow was packaged as a skill.
