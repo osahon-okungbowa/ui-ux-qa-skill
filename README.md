@@ -11,7 +11,9 @@ For example, ask Codex with its skill installer to install `ui-ux-qa` from `osah
 
 ## Project status
 
-The packaged skill was used for a live rerun covering 21 criteria across two features. The run verified the workbook, all four relative evidence targets after relocation, 63 JPGs, and 42 captions across two silent MP4s assembled from sampled browser captures. Separate Windows fixtures verified continuous window recording with system-output sound, tab recording with audio through navigation, and a user-assisted sign-in. Continuous capture with audio on a deployed application, non-Windows execution, and clicking the relocated evidence links in Excel remain open.
+The latest [Linux follow-up](docs/pilot-validation.md#linux-follow-up-on-26-november-2026) exercised the packaged skill on a live development application. It checked 21 criteria across two features and verified an XLSX workbook, 52 JPGs, two continuous silent captioned MP4s, and four relative evidence paths after relocation.
+
+Separate Linux trials verified continuous window capture with virtual output audio, a deployed audio demo, video-only delivery, and five relocated link activations in LibreOffice Calc. Earlier Windows fixtures verified continuous window and tab capture with audio and a manual sign-in handoff. See the [remaining validation checks](docs/pilot-validation.md#validation-still-needed) for the limits of those results.
 
 | Start here | Contents |
 | --- | --- |

@@ -4,7 +4,7 @@
 
 The test used a synthetic page with button-driven visual state changes, a scrollable panel, and generated 440 Hz and 880 Hz tones. The verified combination was a connected Chrome extension for page interaction and a separate local Windows recorder for video and system sound. The extension exposed the page URL, title, accessibility state, and screenshots, and supported clicking and scrolling. A follow-up edit demonstrated timed captions on the verified recording.
 
-The subsequent [pilot and packaged skill trials](pilot-validation.md) exercised silent MP4s assembled from live browser frames and continuous Chrome tab capture with audio through navigation. This document covers the earlier continuous Windows window-capture fixture with system-output sound.
+This document records the Windows Graphics Capture and WASAPI loopback prototype. The [pilot validation](pilot-validation.md) records subsequent Windows tab-capture and Linux window-capture trials and their tested configurations.
 
 ## What happened
 
@@ -46,8 +46,10 @@ The local fixture included a page, a window-capture module, a combined recorder,
 
 ## Validation still needed
 
-- Keep capture attached to the intended window during routine navigation that changes its title or dimensions. Confirm handling of popups, separate windows, and browser tab switches.
-- Run continuous recording across several features with unique evidence paths, bounded resource use, reliable stopping and cleanup, and explicit behavior for recording failures or longer tests. The local prototype used fixed artifact names, buffered audio in memory, and applied a fixed duration cap.
-- Verify video-only and JPG-only runs, and integrate continuous capture into a live trial with a criterion that requires audible feedback. The live pilot verified JPEG encoding and silent sampled MP4s.
-- Verify mixed-status captions on continuous recordings and check long or overlapping messages and readability at representative playback sizes. The sampled pilot videos already exercised Passed, Failed, and Incomplete captions.
-- Validate the matched endpoint when the test environment uses other audio configurations, and verify the recording approach on each supported platform. Keep captured test artifacts and diagnostics in the authorized environment.
+These checks apply to the original Windows recorder. The [Linux follow-up](pilot-validation.md#linux-follow-up-on-26-november-2026) verified window resize and isolation, capture with deployed audio, mixed-status captions, and recovery from capture loss using a separate recorder.
+
+- Reproduce the setup from a complete dependency manifest, including Pillow, and verify the native browser URL detection path.
+- Verify that capture stays attached through title and dimension changes, tab switches, popups, and separate windows.
+- Exercise continuous recording across several features with unique evidence paths, bounded resource use, stopping, cleanup, and explicit recovery from failures. The prototype used fixed artifact names, buffered audio in memory, and stopped at 120 seconds.
+- Test the original recorder on a live feature with audible feedback. Verify WASAPI endpoint matching with other output configurations and calibrate the visual verification thresholds for the chosen UI.
+- Verify readability of mixed-status, long, and overlapping captions in continuous Windows window recordings at representative playback sizes.
