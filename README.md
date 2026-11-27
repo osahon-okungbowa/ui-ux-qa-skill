@@ -9,9 +9,21 @@
 
 For example, ask Codex with its skill installer to install `ui-ux-qa` from `osahon-okungbowa/ui-ux-qa-skill`, using path `ui-ux-qa` and branch `main`. The package includes Markdown instructions and references. It uses the browser and evidence tools already available to the agent.
 
+### Run options
+
+Set options in your request to the agent.
+
+| Option | What to specify |
+| --- | --- |
+| Test scope | Target environment, features, criteria or requirement links, and which source takes precedence if they conflict. |
+| Browser coverage | Browser, OS, viewport, and physical or emulated devices. The report records the configurations exercised. |
+| Account and state | Required role, starting state, synthetic test data, whether sign-in is itself under test, and any authorized shared-state changes. |
+| Evidence | The default is one captioned MP4 and JPGs per feature. Request either format alone, specify continuous capture or audio when needed, or request criterion-level links in a supporting workbook tab. |
+| Additional checks | Request exploratory or accessibility coverage. For conformance evaluation, state the WCAG version, level, and pages or flows. |
+
 ## Project status
 
-The latest [Linux follow-up](docs/pilot-validation.md#linux-follow-up-on-26-november-2026) exercised the packaged skill on a live development application. It checked 21 criteria across two features and verified an XLSX workbook, 52 JPGs, two continuous silent captioned MP4s, and four relative evidence paths after relocation.
+The [Linux follow-up](docs/pilot-validation.md#linux-follow-up-on-26-november-2026) exercised 21 criteria across two live features and verified an XLSX workbook, 52 JPGs, two continuous silent captioned MP4s, and four relative evidence paths after relocation. A [later criterion-level rerun](docs/pilot-validation.md#criterion-level-rerun-on-27-november-2026) verified direct screenshot links and video timestamps in a supporting tab. A [separate authenticated pilot](docs/pilot-validation.md#authenticated-development-pilot) exercised sign-in and file-selection handoffs and paused before all checks were complete.
 
 Separate Linux trials verified continuous window capture with virtual output audio, a deployed audio demo, video-only delivery, and five relocated link activations in LibreOffice Calc. Earlier Windows fixtures verified continuous window and tab capture with audio and a manual sign-in handoff. See the [remaining validation checks](docs/pilot-validation.md#validation-still-needed) for the limits of those results.
 

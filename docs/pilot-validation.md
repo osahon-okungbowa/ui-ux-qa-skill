@@ -61,7 +61,7 @@ The lead agent tested browse and search and verified the recording and audio evi
 | --- | --- |
 | Continuous browser-window capture and audio | A 130.25-second captioned MP4 captured the same Chromium window across a title change, two resizes, and a tab switch. A separate X11 popup stayed outside the capture. The isolated PulseAudio monitor captured 440 Hz, silence during the pause, and 880 Hz after navigation, during resize, and after 125 seconds. The recorder completed 1,563 frames at 12 fps with zero missing window reads. |
 | Audio endpoint matching | Chromium played 440 Hz through a second, 44.1 kHz mono virtual output. Its monitor captured the tone, while the original 48 kHz stereo monitor remained silent. |
-| Deployed audio | A 10.67-second Chromium window recording captured a public HTML audio lesson and its interactive example in the same window. Both clips were paused before playback ended. The final MP4 contained audio before and after navigation and silence between. The isolated anonymous browser context allowed the workspace proxy certificate error. A separate curl preflight verified HTTPS. |
+| Deployed audio | A 10.67-second Chromium window recording captured a public audio example through navigation. The final MP4 contained audio before and after navigation and silence between. |
 | Recording loss and recovery | Closing the selected fixture window deliberately caused capture loss after successful playback was observed. The failed attempt retained the product result and had a blank video link. The next capture used separate paths, produced frames, and exited without leaving recorder processes running. |
 | Caption coverage | The live recordings included Passed, Failed, and Incomplete captions. The local audio fixture also exercised intentionally long and overlapping captions below the browser image. The overlapping sample was readable at a 640 px playback width. |
 | Packaged workflow edge cases | The video-only run delivered one verified captioned MP4 with no JPGs. The unavailable feature URL yielded an Incomplete row with blank evidence links. A feature with a partially inferable description retained a Passed filter check and an Incomplete check for an undefined role matrix. |
@@ -69,10 +69,20 @@ The lead agent tested browse and search and verified the recording and audio evi
 | Credential flow | A signed-out fixture request returned HTTP 303 to sign-in. An independent automated fixture check reached the protected dashboard using a disposable credential with recording off. Manual handoff remains Incomplete because the Cloud Browser tab was unavailable on the web during the handoff attempt. |
 | Accessibility | axe-core 4.11.1 reported zero violations in four sampled states. Targeted manual checks covered text contrast, skip links, reflow at three emulated widths, the About heading structure, keyboard focus, the live result count, and drawer dismissal. Full WCAG 2.1 AA conformance remains Incomplete for both features. Exhaustive success-criterion coverage and assistive-technology testing remain outstanding. |
 
+### Authenticated development pilot
+
+The pilot tracked 34 baseline checks. Initial sign-in attempts were blocked by an application error. The user signed in directly, and the agent resumed in the authenticated interface. Read-only checks covered navigation, search, filtering, and history. With separate authorization to create and edit development-only test records, the agent verified those actions using synthetic data.
+
+The file chooser timed out during an attempted upload. The user selected the approved synthetic file and returned control before submission. The agent verified that the saved test record was marked Private and checked the imported table, column visibility, and filtering. The user paused the run with sorting, downloaded file contents, and API examples unverified. The delivered workbook remained at the preceding checkpoint, so later observations are recorded here as partial run notes.
+
+### Criterion-level rerun on 27 November 2026
+
+The rerun applied the optional criterion-level evidence mode to one live feature. Nine of 12 criteria passed, two failed, and one was incomplete. The feature was Failed overall. The checks included emulated phone and tablet layouts and targeted keyboard behavior. Full accessibility conformance remained unverified. The **Criterion Details** tab provided direct JPG paths and timestamps in a silent, captioned MP4. Relative targets resolved after moving the evidence tree. Desktop Excel link activation remains unverified.
+
 ## Validation still needed
 
 - **Platform and audio coverage.** Verify macOS and other supported browser and audio configurations. Linux audio coverage used virtual outputs.
 - **Linux manual sign-in.** Complete the handoff in a shared browser the user can access. Keep recording off during credential entry and verify the protected page after control returns. The Windows Chrome fixture already passed this check.
 - **Microsoft Excel.** Open both the MP4 and JPG-folder links in desktop Excel after moving the workbook and evidence together. LibreOffice Calc activation passed on Linux.
-- **Windows recorder.** Validate the original window recorder on a clean Windows setup, including the dependency manifest, native URL detection, and capture lifecycle. Follow the [Windows-specific checklist](recording-prototype.md#validation-still-needed).
-- **Accessibility conformance.** Complete the remaining WCAG 2.1 AA checks for both live features, including assistive-technology testing.
+- **Windows recorder.** Validate the original window recorder on a clean Windows setup, including its dependencies and capture lifecycle. The separate native browser URL detection issue remains open. Follow the [Windows-specific checklist](recording-prototype.md#validation-still-needed).
+- **Accessibility conformance.** Complete the remaining WCAG 2.1 AA checks for the live catalog and information page, including assistive-technology testing.

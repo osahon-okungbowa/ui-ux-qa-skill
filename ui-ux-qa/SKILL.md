@@ -1,6 +1,9 @@
 ---
 name: ui-ux-qa
 description: Test selected web application features through their normal browser flows against acceptance criteria. Use for visual or functional UI/UX QA, acceptance testing, and retests that need a spreadsheet with portable screenshot or video evidence.
+metadata:
+  author: "Osahon Okungbowa"
+  version: "1.0.0"
 ---
 
 # UI/UX QA
