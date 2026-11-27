@@ -27,6 +27,8 @@ The [Linux follow-up](docs/pilot-validation.md#linux-follow-up-on-26-november-20
 
 Separate Linux trials verified continuous window capture with virtual output audio, a deployed audio demo, video-only delivery, and five relocated link activations in LibreOffice Calc. Earlier Windows fixtures verified continuous window and tab capture with audio and a manual sign-in handoff. See the [remaining validation checks](docs/pilot-validation.md#validation-still-needed) for the limits of those results.
 
+Video and screenshot-folder links also opened in desktop Microsoft Excel after copying a complete QA output folder from Linux to Windows. [Desktop Excel validation](docs/pilot-validation.md#desktop-excel-link-activation)
+
 | Start here | Contents |
 | --- | --- |
 | [Skill entry point](ui-ux-qa/SKILL.md) | Current execution workflow and links to the credential, evidence, and workbook instructions |

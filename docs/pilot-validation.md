@@ -77,12 +77,15 @@ The file chooser timed out during an attempted upload. The user selected the app
 
 ### Criterion-level rerun on 27 November 2026
 
-The rerun applied the optional criterion-level evidence mode to one live feature. Nine of 12 criteria passed, two failed, and one was incomplete. The feature was Failed overall. The checks included emulated phone and tablet layouts and targeted keyboard behavior. Full accessibility conformance remained unverified. The **Criterion Details** tab provided direct JPG paths and timestamps in a silent, captioned MP4. Relative targets resolved after moving the evidence tree. Desktop Excel link activation remains unverified.
+The rerun applied the optional criterion-level evidence mode to one live feature. Nine of 12 criteria passed, two failed, and one was incomplete. The feature was Failed overall. The checks included emulated phone and tablet layouts and targeted keyboard behavior. Full accessibility conformance remained unverified. The **Criterion Details** tab provided direct JPG paths and timestamps in a silent, captioned MP4. Relative targets resolved after moving the evidence tree.
+
+### Desktop Excel link activation
+
+The user reported a successful portability test. They ran the packaged skill in a clean Linux environment, copied the complete QA output folder to a Windows desktop, and opened the workbook in Microsoft Excel. All video links and screenshot-folder links opened as expected from the copied folder. This validation is complete.
 
 ## Validation still needed
 
 - **Platform and audio coverage.** Verify macOS and other supported browser and audio configurations. Linux audio coverage used virtual outputs.
 - **Linux manual sign-in.** Complete the handoff in a shared browser the user can access. Keep recording off during credential entry and verify the protected page after control returns. The Windows Chrome fixture already passed this check.
-- **Microsoft Excel.** Open both the MP4 and JPG-folder links in desktop Excel after moving the workbook and evidence together. LibreOffice Calc activation passed on Linux.
 - **Windows recorder.** Validate the original window recorder on a clean Windows setup, including its dependencies and capture lifecycle. The separate native browser URL detection issue remains open. Follow the [Windows-specific checklist](recording-prototype.md#validation-still-needed).
 - **Accessibility conformance.** Complete the remaining WCAG 2.1 AA checks for the live catalog and information page, including assistive-technology testing.
