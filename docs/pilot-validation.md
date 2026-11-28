@@ -66,7 +66,7 @@ The lead agent tested browse and search and verified the recording and audio evi
 | Caption coverage | The live recordings included Passed, Failed, and Incomplete captions. The local audio fixture also exercised intentionally long and overlapping captions below the browser image. The overlapping sample was readable at a 640 px playback width. |
 | Packaged workflow edge cases | The video-only run delivered one verified captioned MP4 with no JPGs. The unavailable feature URL yielded an Incomplete row with blank evidence links. A feature with a partially inferable description retained a Passed filter check and an Incomplete check for an undefined role matrix. |
 | Relocated workbook links | LibreOffice Calc 25.2.3.2 activated four links in the relocated live-run workbook and one video link in the relocated workflow fixture workbook. FFplay played the three MP4s and Thunar opened both JPG folders from the new paths. Gnumeric 1.12.57 dropped the relative hyperlinks during XLSX import. |
-| Credential flow | A signed-out fixture request returned HTTP 303 to sign-in. An independent automated fixture check reached the protected dashboard using a disposable credential with recording off. Manual handoff remains Incomplete because the Cloud Browser tab was unavailable on the web during the handoff attempt. |
+| Credential flow | A signed-out fixture request returned HTTP 303 to sign-in. An independent automated fixture check reached the protected dashboard using a disposable credential with recording off. The manual handoff was Incomplete in this run because the shared browser tab was unavailable. A [later Linux run](#linux-manual-sign-in-on-28-november-2026) completed it. |
 | Accessibility | axe-core 4.11.1 reported zero violations in four sampled states. Targeted manual checks covered text contrast, skip links, reflow at three emulated widths, the About heading structure, keyboard focus, the live result count, and drawer dismissal. Full WCAG 2.1 AA conformance remains Incomplete for both features. Exhaustive success-criterion coverage and assistive-technology testing remain outstanding. |
 
 ### Authenticated development pilot
@@ -79,6 +79,12 @@ The file chooser timed out during an attempted upload. The user selected the app
 
 The rerun applied the optional criterion-level evidence mode to one live feature. Nine of 12 criteria passed, two failed, and one was incomplete. The feature was Failed overall. The checks included emulated phone and tablet layouts and targeted keyboard behavior. Full accessibility conformance remained unverified. The **Criterion Details** tab provided direct JPG paths and timestamps in a silent, captioned MP4. Relative targets resolved after moving the evidence tree.
 
+### Linux manual sign-in on 28 November 2026
+
+**Passed on a synthetic sign-in fixture in the shared Linux browser.** Before takeover, opening the protected dashboard while signed out redirected to the sign-in page. The user took control, entered the disposable test credentials directly in the browser with recording off, and returned control. The agent verified that the same tab displayed the protected dashboard and a successful sign-in message.
+
+This validates the manual handoff and return-of-control flow on Linux. It does not validate a production identity provider, SSO, or MFA. No credential values, session details, private URLs, or recordings are included.
+
 ### Desktop Excel link activation
 
 The user reported a successful portability test. They ran the packaged skill in a clean Linux environment, copied the complete QA output folder to a Windows desktop, and opened the workbook in Microsoft Excel. All video links and screenshot-folder links opened as expected from the copied folder. This validation is complete.
@@ -86,6 +92,5 @@ The user reported a successful portability test. They ran the packaged skill in 
 ## Validation still needed
 
 - **Platform and audio coverage.** Verify macOS and other supported browser and audio configurations. Linux audio coverage used virtual outputs.
-- **Linux manual sign-in.** Complete the handoff in a shared browser the user can access. Keep recording off during credential entry and verify the protected page after control returns. The Windows Chrome fixture already passed this check.
 - **Windows recorder.** Validate the original window recorder on a clean Windows setup, including its dependencies and capture lifecycle. The separate native browser URL detection issue remains open. Follow the [Windows-specific checklist](recording-prototype.md#validation-still-needed).
 - **Accessibility conformance.** Complete the remaining WCAG 2.1 AA checks for the live catalog and information page, including assistive-technology testing.
